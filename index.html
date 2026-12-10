@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Formularze - JavaScript</title>
+</head>
+<body>
+
+<h2>1. Koszt wesela</h2>
+
+<form>
+    <label>Ilość gości:</label>
+    <input type="number" id="goscie" min="0">
+
+    <label>
+        <input type="checkbox" id="poprawiny">
+        Poprawiny
+    </label>
+</form>
+
+<p id="wynik1"></p>
+
+<script>
+function wesele() {
+    let goscie = Number(document.getElementById("goscie").value);
+    let poprawiny = document.getElementById("poprawiny").checked;
+
+    let koszt = goscie * 100;
+
+    if (poprawiny) {
+        koszt = koszt * 1.3;
+    }
+
+    document.getElementById("wynik1").innerHTML =
+        "Całkowity koszt wesela: " + koszt.toFixed(2) + " zł";
+}
+
+document.getElementById("goscie").addEventListener("input", wesele);
+document.getElementById("poprawiny").addEventListener("change", wesele);
+</script>
+
+<hr>
+
+<h2>2. Koszt dowozu pizzy</h2>
+
+<form>
+    <label>Ilość kilometrów:</label>
+    <input type="number" id="km" min="0" step="any">
+
+    <label>
+        <input type="checkbox" id="gdansk">
+        Jestem z Gdańska
+    </label>
+</form>
+
+<p id="wynik2"></p>
+
+<script>
+function pizza() {
+    let km = Number(document.getElementById("km").value);
+    let gdansk = document.getElementById("gdansk").checked;
+
+    if (gdansk) {
+        document.getElementById("wynik2").innerHTML =
+            "Dowieziemy Twoją pizzę za darmo";
+    } else {
+        let koszt = km * 2;
+
+        document.getElementById("wynik2").innerHTML =
+            "Dowóz będzie Cię kosztował " + koszt + " zł";
+    }
+}
+
+document.getElementById("km").addEventListener("input", pizza);
+document.getElementById("gdansk").addEventListener("change", pizza);
+</script>
+
+<hr>
+
+<h2>3. Kalkulator działań matematycznych</h2>
+
+<form>
+    <label>Podaj liczbę a:</label>
+    <input type="number" id="a">
+
+    <label>Podaj liczbę b:</label>
+    <input type="number" id="b">
+
+    <br><br>
+
+    <button type="button" onclick="dzialanie('+')">Dodawanie</button>
+    <button type="button" onclick="dzialanie('-')">Odejmowanie</button>
+    <button type="button" onclick="dzialanie('*')">Mnożenie</button>
+    <button type="button" onclick="dzialanie('/')">Dzielenie</button>
+    <button type="button" onclick="dzialanie('%')">Reszta z dzielenia</button>
+    <button type="button" onclick="dzialanie('//')">Dzielenie całkowite</button>
+</form>
+
+<p id="wynik3"></p>
+
+<script>
+function dzialanie(operator) {
+    let aTekst = document.getElementById("a").value;
+    let bTekst = document.getElementById("b").value;
+
+    if (aTekst === "" || bTekst === "") {
+        document.getElementById("wynik3").innerHTML =
+            "Uzupełnij oba pola!";
+        return;
+    }
+
+    let a = Number(aTekst);
+    let b = Number(bTekst);
+    let wynik;
+
+    switch (operator) {
+        case "+":
+            wynik = a + b;
+            break;
+
+        case "-":
+            wynik = a - b;
+            break;
+
+        case "*":
+            wynik = a * b;
+            break;
+
+        case "/":
+            wynik = b !== 0 ? a / b : "Nie można dzielić przez zero!";
+            break;
+
+        case "%":
+            wynik = b !== 0 ? a % b : "Nie można dzielić przez zero!";
+            break;
+
+        case "//":
+            wynik = b !== 0 ? Math.trunc(a / b) : "Nie można dzielić przez zero!";
+            break;
+    }
+
+    document.getElementById("wynik3").innerHTML =
+        "Wynik działania: " + wynik;
+}
+</script>
+
+<hr>
+
+<h2>4. Suma zaznaczonych liczb</h2>
+
+<form id="formularz4">
+    <div>
+        <input type="number" step="1" id="liczba1">
+        <input type="checkbox" id="check1">
+    </div>
+
+    <div>
+        <input type="number" step="1" id="liczba2">
+        <input type="checkbox" id="check2">
+    </div>
+
+    <div>
+        <input type="number" step="1" id="liczba3">
+        <input type="checkbox" id="check3">
+    </div>
+
+    <div>
+        <input type="number" step="1" id="liczba4">
+        <input type="checkbox" id="check4">
+    </div>
+
+    <div>
+        <input type="number" step="1" id="liczba5">
+        <input type="checkbox" id="check5">
+    </div>
+</form>
+
+<p id="wynik4"></p>
+
+<script>
+function suma() {
+    let suma = 0;
+
+    for (let i = 1; i <= 5; i++) {
+        let liczba = document.getElementById("liczba" + i);
+        let checkbox = document.getElementById("check" + i);
+
+        if (checkbox.checked && liczba.value !== "") {
+            suma += Number(liczba.value);
+        }
+    }
+
+    document.getElementById("wynik4").innerHTML =
+        "Suma zaznaczonych liczb: " + suma;
+}
+
+for (let i = 1; i <= 5; i++) {
+    document.getElementById("liczba" + i).addEventListener("input", suma);
+    document.getElementById("check" + i).addEventListener("change", suma);
+}
+</script>
+
+<hr>
+
+<h2>5. Koszt ogłoszeń</h2>
+
+<form>
+    <label>Liczba ogłoszeń:</label>
+    <input type="number" id="ogloszenia" min="1">
+
+    <label>
+        <input type="checkbox" id="staly">
+        Stały klient
+    </label>
+
+    <button type="button" onclick="kosztOgloszen()">Oblicz</button>
+</form>
+
+<p id="wynik5"></p>
+
+<script>
+function kosztOgloszen() {
+    let ilosc = Number(document.getElementById("ogloszenia").value);
+    let staly = document.getElementById("staly").checked;
+
+    if (ilosc <= 0 || !Number.isInteger(ilosc)) {
+        document.getElementById("wynik5").innerHTML =
+            "Podaj prawidłową liczbę ogłoszeń!";
+        return;
+    }
+
+    let koszt = 0;
+
+    if (ilosc <= 50) {
+        koszt = ilosc * 2;
+    } else if (ilosc <= 100) {
+        koszt = 50 * 2 + (ilosc - 50) * 1.5;
+    } else {
+        koszt = 50 * 2 + 50 * 1.5 + (ilosc - 100);
+    }
+
+    if (staly) {
+        koszt = koszt * 0.8;
+    }
+
+    document.getElementById("wynik5").innerHTML =
+        "Koszt ogłoszeń: " + koszt.toFixed(2) + " zł";
+}
+</script>
+
+<hr>
+
+<h2>6. Koszt zakupu cegieł i ich waga</h2>
+
+<form>
+    <label>Ilość cegieł:</label>
+    <input type="number" id="cegly" min="0">
+
+    <label>
+        <input type="checkbox" id="premium">
+        Cegła premium
+    </label>
+
+    <br><br>
+
+    <button type="button" onclick="obliczCegly()">Oblicz</button>
+</form>
+
+<p id="wynik6"></p>
+
+<script>
+function obliczCegly() {
+    let ilosc = Number(document.getElementById("cegly").value);
+    let premium = document.getElementById("premium").checked;
+
+    if (ilosc < 0 || !Number.isInteger(ilosc) ||
+        document.getElementById("cegly").value === "") {
+        document.getElementById("wynik6").innerHTML =
+            "Podaj prawidłową ilość cegieł!";
+        return;
+    }
+
+    let cena = 2;
+    let waga = 1.5;
+    let rodzaj = "standardowa";
+
+    if (premium) {
+        cena = cena * 1.3;
+        waga = 1.75;
+        rodzaj = "premium";
+    }
+
+    let koszt = ilosc * cena;
+    let calkowitaWaga = ilosc * waga;
+
+    document.getElementById("wynik6").innerHTML =
+        "Zakupiona ilość cegieł: " + ilosc +
+        ", cegła " + rodzaj +
+        ", koszt zakupu cegieł: " + koszt.toFixed(2) +
+        " zł, waga cegieł: " + calkowitaWaga.toFixed(2) + " kg";
+}
+</script>
+
+<hr>
+
+<h2>7. Koszt zakupu cegieł i transportu</h2>
+
+<form>
+    <label>Ilość cegieł:</label>
+    <input type="number" id="cegly7" min="0">
+
+    <label>
+        <input type="checkbox" id="premium7">
+        Cegła premium
+    </label>
+
+    <br><br>
+
+    <label>Ilość kilometrów:</label>
+    <input type="number" id="km7" min="0" step="any">
+
+    <br><br>
+
+    <button type="button" onclick="obliczTransport()">Oblicz</button>
+</form>
+
+<p id="wynik7"></p>
+
+<script>
+function obliczTransport() {
+    let ilosc = Number(document.getElementById("cegly7").value);
+    let premium = document.getElementById("premium7").checked;
+    let km = Number(document.getElementById("km7").value);
+
+    if (document.getElementById("cegly7").value === "" ||
+        document.getElementById("km7").value === "" ||
+        ilosc < 0 || !Number.isInteger(ilosc) || km < 0) {
+
+        document.getElementById("wynik7").innerHTML =
+            "Podaj prawidłową ilość cegieł i kilometrów!";
+        return;
+    }
+
+    let cena = premium ? 2.6 : 2;
+    let waga = premium ? 1.75 : 1.5;
+    let rodzaj = premium ? "premium" : "standardowa";
+
+    let koszt = ilosc * cena;
+    let calkowitaWaga = ilosc * waga;
+
+    let liczbaPrzedzialow = Math.ceil(calkowitaWaga / 10);
+    let transport = km * liczbaPrzedzialow * 0.5;
+
+    document.getElementById("wynik7").innerHTML =
+        "Zakupiona ilość cegieł: " + ilosc +
+        ", cegła " + rodzaj +
+        ", koszt zakupu cegieł: " + koszt.toFixed(2) +
+        " zł, waga cegieł: " + calkowitaWaga.toFixed(2) +
+        " kg, koszt transportu: " + transport.toFixed(2) + " zł";
+}
+</script>
+
+<hr>
+
+<h2>8. Koszt wejściówek do aquaparku</h2>
+
+<form>
+    <label>Ilość biletów normalnych:</label>
+    <input type="number" id="normalne" min="0" step="1">
+
+    <br><br>
+
+    <label>Ilość biletów ulgowych:</label>
+    <input type="number" id="ulgowe" min="0" step="1">
+
+    <br><br>
+
+    <label>Ilość godzin:</label>
+    <input type="number" id="godziny" min="0" step="any">
+
+    <br><br>
+
+    <label>
+        <input type="checkbox" id="karta">
+        Karta dużej rodziny
+    </label>
+
+    <br><br>
+
+    <button type="button" onclick="aquapark()">Oblicz</button>
+</form>
+
+<p id="wynik8"></p>
+
+<script>
+function aquapark() {
+    let normalne = Number(document.getElementById("normalne").value);
+    let ulgowe = Number(document.getElementById("ulgowe").value);
+    let godziny = Number(document.getElementById("godziny").value);
+    let karta = document.getElementById("karta").checked;
+
+    if (document.getElementById("normalne").value === "" ||
+        document.getElementById("ulgowe").value === "" ||
+        document.getElementById("godziny").value === "" ||
+        normalne < 0 || ulgowe < 0 || godziny <= 0 ||
+        !Number.isInteger(normalne) || !Number.isInteger(ulgowe)) {
+
+        document.getElementById("wynik8").innerHTML =
+            "Uzupełnij wszystkie pola prawidłowymi wartościami!";
+        return;
+    }
+
+    let kosztNormalnych;
+    let kosztUlgowych;
+
+    if (godziny > 4) {
+        kosztNormalnych = 50;
+        kosztUlgowych = 25;
+    } else {
+        kosztNormalnych = 10 * godziny;
+        kosztUlgowych = 5 * godziny;
+    }
+
+    let darmowe = Math.min(normalne, Math.floor(ulgowe / 15));
+
+    let platneNormalne = normalne - darmowe;
+
+    let koszt = platneNormalne * kosztNormalnych +
+                ulgowe * kosztUlgowych;
+
+    if (karta) {
+        koszt = koszt * 0.9;
+    }
+
+    document.getElementById("wynik8").innerHTML =
+        "Całkowity koszt wstępu do aquaparku: " +
+        koszt.toFixed(2) + " zł";
+}
+</script>
+
+</body>
+</html>
